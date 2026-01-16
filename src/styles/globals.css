@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  /* Paleta WYNX */
+  --pink-100: #FFD9E8;
+  --pink-200: #FFC2DC;
+  --pink-300: #FFABD0;
+  --purple-100: #EBD6FF;
+  --purple-200: #DCBFFF;
+  --purple-300: #CDA8FF;
+  --white: #FFFFFF;
+  --black: #0B0B0E;
+  --accent-1: #FFB84D;
+  --accent-2: #6AD1FF;
+  
+  /* Sombras */
+  --shadow-sm: 0 2px 8px rgba(11, 11, 14, 0.08);
+  --shadow-md: 0 4px 16px rgba(11, 11, 14, 0.12);
+  --shadow-lg: 0 8px 32px rgba(11, 11, 14, 0.16);
+  --shadow-glow: 0 0 20px rgba(255, 184, 77, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--black);
+  background-color: var(--white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus visible */
+*:focus-visible {
+  outline: 3px solid var(--accent-1);
+  outline-offset: 3px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--purple-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-1);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E5A444;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', 'Inter', sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Utilities */
+.section-padding {
+  @apply py-16 md:py-24 px-4 md:px-8;
+}
+
+.container-custom {
+  @apply max-w-7xl mx-auto;
+}
+
+.text-gradient {
+  @apply bg-gradient-to-r from-pink-300 via-purple-200 to-purple-400 bg-clip-text text-transparent;
+}
+
+
+/* Animations performance */
+.will-animate {
+  will-change: transform, opacity;
+}
+
+/* Glass morphism */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Button base */
+.btn-base {
+  @apply px-6 py-3 rounded-lg font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2;
+}
+
+.btn-primary {
+  @apply btn-base bg-accent-1 text-black hover:bg-[#E5A444] hover:scale-105 hover:shadow-lg focus:ring-accent-1;
+}
+
+.btn-secondary {
+  @apply btn-base bg-purple-100 text-black hover:bg-purple-200 hover:scale-105 focus:ring-purple-200;
+}
+
+/* Card base */
+.card-base {
+  @apply bg-white rounded-2xl shadow-md p-6 transition-all duration-300;
+}
+
+.card-hover {
+  @apply card-base hover:shadow-lg hover:-translate-y-1;
+}
+
+/* Skip to content - accessibility */
+.skip-to-content {
+  @apply absolute -top-full left-4 bg-accent-1 text-black px-4 py-2 rounded-md font-semibold;
+  @apply focus:top-4 transition-all;
+}
+
